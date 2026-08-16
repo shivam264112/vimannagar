@@ -1,18 +1,23 @@
 ---
-// src/pages/index.astro - INCLUDES NEW FACEBOOK VIDEO EMBED
+// src/pages/index.astro
 import '../global.css';
+
+// Dynamically handle base URL for asset paths (fixes asset loading errors on subpaths)
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL.slice(0, -1)
+  : import.meta.env.BASE_URL;
+
 const clinicData = {
-  
   name: "Madhavbaug Viman Nagar",
   subHeading: "Non-Surgical Ayurvedic Cardiac & Lifestyle Clinic",
   city: "Pune",
-  whatsappNumber: "919876543210", // Replace with client's real WhatsApp number
-  phoneDisplay: "+91 98765 43210",
-  phoneCall: "+919876543210",
-  address: "Shop 4, Ground Floor, Near Symbiosis Campus, Viman Nagar, Pune, MH 411014",
+  whatsappNumber: "919421982802",
+  phoneDisplay: "+91 9421982802",
+  phoneCall: "+919421982802",
+  address: "Madhavbaug Ayurvedic Cardiac Care Clinic (Vimannagar, Pune), Unit no 8 and 9, Bhakti Nest, Society, near Konark Valentine, Clover Park, Viman Nagar, Pune, Maharashtra 411014",
   googleMapsUrl: "https://maps.google.com/?q=Madhavbaug+Viman+Nagar+Pune",
   operatingHours: "Mon - Sat: 9:00 AM - 7:30 PM",
-  rating: "4.4",
+  rating: "4.9",
   reviewsCount: "1730+"
 };
 
@@ -25,17 +30,17 @@ const doctorInfo = {
 
 const galleryImages = [
   {
-    src: "/madhavbaugclinic.jpg",
+    src: `${base}/madhavbaugclinic.jpg`,
     title: "Viman Nagar Clinic Center",
     subtitle: "Modern, hygienic consultation & diagnostic facilities"
   },
   {
-    src: "/DR.jpg",
+    src: `${base}/dr.jpg`,
     title: "Expert Doctor Consultation",
     subtitle: "Personalized medical guidance & routine monitoring"
   },
   {
-    src: "/panchakarma.jpg",
+    src: `${base}/panchakarma.jpg`,
     title: "Specialized Therapy Rooms",
     subtitle: "Clean & peaceful space for Panchakarma procedures"
   }
@@ -115,7 +120,7 @@ const treatments = [
 
     <!-- Top Alert Bar -->
     <div class="bg-emerald-950 text-emerald-100 text-[11px] sm:text-xs py-2 px-4 text-center font-medium border-b border-emerald-800">
-      📍 Viman Nagar Clinic, Pune | Doctor Consultation Desk: 
+      📍 Madhavbaug Viman Nagar Clinic, Pune | Doctor Consultation Desk: 
       <a href={`tel:${clinicData.phoneCall}`} class="underline font-bold text-amber-300 ml-1">{clinicData.phoneDisplay}</a>
     </div>
 
@@ -179,7 +184,7 @@ const treatments = [
         <div class="relative">
           <div class="rounded-3xl overflow-hidden border-4 border-emerald-500/30 shadow-2xl bg-slate-800">
             <img 
-              src="/madhavbaug.jpg" 
+              src={`${base}/madhavbaug.jpg`} 
               alt="Madhavbaug Viman Nagar Clinic Interior" 
               class="w-full h-72 sm:h-96 object-cover"
             />
@@ -199,7 +204,7 @@ const treatments = [
         <div class="md:col-span-1">
           <div class="rounded-2xl overflow-hidden border-2 border-emerald-100 shadow-md bg-slate-100">
             <img 
-              src="/DR.jpg" 
+              src={`${base}/dr.jpg`} 
               alt="Madhavbaug Doctor" 
               class="w-full h-72 object-cover object-top"
             />
