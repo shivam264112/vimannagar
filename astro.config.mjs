@@ -1,11 +1,10 @@
-// @ts-check
+// astro.config.mjs
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 
-// https://astro.build/config
 export default defineConfig({
-  site: 'https://shivam264112.github.io',
-  base: '/vimannagar',
+  site: 'https://madhavbaugvimannagar.online',
+  base: '/', // Updated to root directory for custom domain
   vite: {
     plugins: [tailwindcss()]
   }
